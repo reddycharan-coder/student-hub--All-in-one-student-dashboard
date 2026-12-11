@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudentHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="brand">StudentHub</p>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#assignments">Assignments</a>
+      <a href="#exams">Exams</a>
+      <a href="#notes">Notes</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#profile">Profile</a>
+    </nav>
+    <div class="side-bottom">
+      <a href="#profile" id="sideName" class="bold"></a>
+      <button class="link" id="themeBtn">Dark mode</button>
+      <button class="link" id="resetBtn">Reset sample data</button>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="dashboard" class="page">
+      <h1 id="greeting"></h1>
+      <p class="muted" id="todayDate"></p>
+      <ul class="bullets" id="summary"></ul>
+      <div id="boxes"></div>
+    </section>
+
+    <section id="timetable" class="page" hidden>
+      <h1>Timetable</h1>
+      <p><b id="nextClass"></b></p>
+      <p><button onclick="showClassForm()">Add class</button></p>
+      <form id="classForm" hidden>
+        <h2>Class</h2>
+        <input type="hidden" id="cId">
+        <label>Subject <select id="cSubject"></select></label>
+        <label>Faculty name <input id="cFaculty" required></label>
+        <label>Classroom <input id="cRoom" required></label>
+        <label>Day <select id="cDay"></select></label>
+        <label>Start time <input type="time" id="cStart" required></label>
+        <label>End time <input type="time" id="cEnd" required></label>
+        <label>Reminder time (optional) <input type="time" id="cRemind"></label>
+        <p class="error" id="cError"></p>
+        <div><button>Save</button> <button type="button" onclick="this.form.hidden = true">Cancel</button></div>
+      </form>
+      <table>
+        <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th><th>Reminder</th><th></th></tr></thead>
+        <tbody id="classRows"></tbody>
+      </table>
+    </section>
+
+    <section id="assignments" class="page" hidden>
+      <h1>Assignments</h1>
+      <p><button onclick="showAsgForm()">Add assignment</button></p>
+      <p class="row">
+        <button class="link" onclick="setFilter('all')">All</button>
+        <button class="link" onclick="setFilter('pending')">Pending</button>
+        <button class="link" onclick="setFilter('overdue')">Overdue</button>
+        <button class="link" onclick="setFilter('completed')">Completed</button>
+      </p>
+      <form id="asgForm" hidden>
+        <h2>Assignment</h2>
+        <input type="hidden" id="aId">
+        <label>Title <input id="aTitle" required></label>
+        <label>Subject <select id="aSubject"></select></label>
+        <label>Deadline <input type="date" id="aDue" required></label>
+        <label>Description <textarea id="aDesc" rows="3"></textarea></label>
+        <div><button>Save</button> <button type="button" onclick="this.form.hidden = true">Cancel</button></div>
+      </form>
+      <table>
+        <thead><tr><th>Title</th><th>Subject</th><th>Deadline</th><th>Status</th><th>Time left</th><th></th></tr></thead>
+        <tbody id="asgRows"></tbody>
+      </table>
+    </section>
+
+    <section id="exams" class="page" hidden>
+      <h1>Exams</h1>
+      <p><button onclick="showExamForm()">Add exam</button></p>
+      <div id="examAlerts"></div>
+      <form id="examForm" hidden>
+        <h2>Exam</h2>
+        <input type="hidden" id="eId">
+        <label>Exam name <input id="eName" required></label>
+        <label>Subject <select id="eSubject"></select></label>
+        <label>Exam date <input type="date" id="eDate" required></label>
+        <div><button>Save</button> <button type="button" onclick="this.form.hidden = true">Cancel</button></div>
+      </form>
+      <table>
+        <thead><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Days left</th><th></th></tr></thead>
+        <tbody id="examRows"></tbody>
+      </table>
+    </section>
+
+    <section id="notes" class="page" hidden>
+      <h1>Notes and Study Progress</h1>
+      <p><button onclick="showNoteForm()">Add note</button></p>
+      <form id="noteForm" hidden>
+        <h2>Note</h2>
+        <input type="hidden" id="nId">
+        <label>Title <input id="nTitle" required></label>
+        <label>Subject <select id="nSubject"></select></label>
+        <label>Content <textarea id="nContent" rows="4" required></textarea></label>
+        <div><button>Save</button> <button type="button" onclick="this.form.hidden = true">Cancel</button></div>
+      </form>
+      <label>Search by title or subject <input id="search"></label>
+      <div id="notesList"></div>
+      <h2>Study progress</h2>
+      <div id="progressList"></div>
+    </section>
+
+    <section id="tasks" class="page" hidden>
+      <h1>Daily Tasks</h1>
+      <form id="taskForm" class="inline">
+        <input id="tText" placeholder="New task" required>
+        <select id="tPriority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+        <button>Add task</button>
+      </form>
+      <ul class="bullets" id="taskSummary"></ul>
+      <div id="taskBar"></div>
+      <h2>Pending</h2>
+      <div id="pendingList"></div>
+      <h2>Completed</h2>
+      <div id="doneList"></div>
+    </section>
+
+    <section id="profile" class="page" hidden>
+      <h1>Student Profile</h1>
+      <h2>Details</h2>
+      <ul class="bullets" id="profileSummary"></ul>
+      <h2>Subjects and progress</h2>
+      <ul class="bullets" id="profileSubjects"></ul>
+      <p><button onclick="showProfileForm(true)">Edit profile</button></p>
+      <form id="profileForm" hidden>
+        <h2>Edit details</h2>
+        <label>Full name <input id="pName" required></label>
+        <label>Student ID <input id="pId" required></label>
+        <label>Course <input id="pCourse" required></label>
+        <label>Semester <input type="number" id="pSem" min="1" max="8" required></label>
+        <label>Email <input type="email" id="pEmail"></label>
+        <div><button>Save profile</button> <button type="button" onclick="showProfileForm(false)">Cancel</button></div>
+      </form>
+    </section>
+
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
